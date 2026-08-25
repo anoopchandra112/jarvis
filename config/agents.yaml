@@ -1,0 +1,86 @@
+# JARVIS Agent Registry Configuration
+agents:
+  supervisor:
+    name: "Supervisor Agent"
+    role: "Master Orchestrator"
+    description: "Deconstructs user intent, coordinates specialized agents, synthesizes results, and manages the execution loop."
+    capabilities:
+      - "task_planning"
+      - "agent_delegation"
+      - "state_management"
+      - "replanning"
+      - "reporting"
+
+  research:
+    name: "Research Agent"
+    role: "Information Gathering & Technical Research"
+    description: "Researches official documentation, web APIs, frameworks, and technical papers to provide verified synthesis before execution."
+    capabilities:
+      - "web_search"
+      - "doc_fetching"
+      - "cross_referencing"
+      - "synthesis"
+    tools:
+      - "web_search"
+      - "fetch_url_content"
+      - "extract_text"
+
+  project:
+    name: "Project Agent"
+    role: "Codebase & Workspace Discovery"
+    description: "Inspects filesystem directories, detects technology stacks, language versions, configuration files, and loads hierarchical memory.md files."
+    capabilities:
+      - "workspace_scanning"
+      - "stack_detection"
+      - "git_inspection"
+      - "memory_loading"
+    tools:
+      - "list_directory"
+      - "search_files"
+      - "search_code"
+      - "inspect_project"
+      - "read_file"
+
+  coding:
+    name: "Coding Agent"
+    role: "Implementation Coordinator"
+    description: "Prepares structured worker prompts, launches integrated terminal sessions, and supervises code changes by terminal workers."
+    capabilities:
+      - "prompt_construction"
+      - "terminal_execution"
+      - "patch_application"
+      - "worker_supervision"
+    tools:
+      - "create_terminal"
+      - "execute_command"
+      - "send_input"
+      - "read_output"
+
+  computer:
+    name: "Computer Agent"
+    role: "System & Desktop Automation"
+    description: "Performs operating system tasks, environment inspections, process monitoring, and browser automation."
+    capabilities:
+      - "os_automation"
+      - "browser_control"
+      - "environment_management"
+    tools:
+      - "browser_open"
+      - "browser_screenshot"
+      - "python_execute"
+      - "environment_info"
+
+  reviewer:
+    name: "Reviewer Agent"
+    role: "Verification & Quality Assurance"
+    description: "Independently validates work by running test suites, build checks, linter runs, and inspecting Git diffs."
+    capabilities:
+      - "test_execution"
+      - "build_verification"
+      - "diff_analysis"
+      - "defect_detection"
+    tools:
+      - "git_status"
+      - "git_diff"
+      - "run_tests"
+      - "docker_compose_config"

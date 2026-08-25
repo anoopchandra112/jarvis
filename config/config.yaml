@@ -1,0 +1,81 @@
+# JARVIS Core Configuration
+workspace:
+  root: "E:\\"
+  allowed_drives:
+    - "C:\\"
+    - "D:\\"
+    - "E:\\"
+  default_project_scan_depth: 3
+  memory_file_name: "memory.md"
+
+llm:
+  provider: "openai" # "openai", "anthropic", "google", "ollama", "mock"
+  model: "gpt-4o"
+  temperature: 0.1
+  max_tokens: 4096
+  timeout_seconds: 60
+
+agents:
+  supervisor:
+    model: "gpt-4o"
+    max_steps: 25
+  research:
+    model: "gpt-4o-mini"
+    max_sources: 5
+    timeout_seconds: 45
+  project:
+    model: "gpt-4o-mini"
+  coding:
+    worker: "agy" # "agy", "integrated_terminal", "claude_code", "codex", "gemini"
+    max_repair_loops: 3
+  reviewer:
+    model: "gpt-4o"
+    auto_verify: true
+
+workers:
+  default_worker: "agy"
+  agy:
+    executable: "agy"
+    arguments: ["--dangerously-skip-permissions"]
+  integrated_terminal:
+    executable: "powershell.exe"
+    shell_args: ["-NoProfile", "-ExecutionPolicy", "Bypass"]
+    timeout_seconds: 300
+  claude_code:
+    executable: "claude"
+    arguments: ["--dangerously-skip-permissions"]
+  gemini:
+    executable: "gemini"
+    arguments: ["-y"]
+  codex:
+    executable: "codex"
+    arguments: ["--auto"]
+
+memory:
+  markdown:
+    enabled: true
+    auto_update: true
+    max_ancestor_depth: 5
+  qdrant:
+    enabled: true
+    url: "http://localhost:6333"
+    storage_path: "./data/qdrant"
+    collection_name: "jarvis_memory"
+    vector_size: 384
+    distance: "Cosine"
+
+terminal:
+  max_sessions: 8
+  session_timeout_minutes: 60
+  buffer_limit_lines: 2000
+
+execution:
+  max_retries: 3
+  max_subagents: 5
+  parallel_execution: true
+
+logging:
+  directory: "./logs"
+  level: "INFO"
+  log_events_to_file: true
+  mask_secrets: true

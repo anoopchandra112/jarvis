@@ -1,0 +1,81 @@
+# ==========================================
+# JARVIS 2.0 - Git Ignore Configuration
+# ==========================================
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+.env/
+
+# Python Cache & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+htmlcov/
+
+# Logs, Screenshots & Telemetry
+logs/
+*.log
+*.jsonl
+*.png
+*.jpg
+*.jpeg
+
+# Databases & Runtime State Data
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/qdrant/
+*.db
+*.sqlite
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# IDEs & System Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Agent CLI Local Run Artifacts
+.system_generated/
+.cli_history

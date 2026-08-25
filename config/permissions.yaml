@@ -1,0 +1,82 @@
+# JARVIS Permission Policy Configuration
+# Policies:
+#   AUTO: Execute automatically without asking
+#   ASK: Prompt user for confirmation before executing
+#   DENY: Block execution unconditionally
+
+default_policy: "ASK"
+
+categories:
+  filesystem_read:
+    policy: "AUTO"
+    operations:
+      - "list_directory"
+      - "read_file"
+      - "search_files"
+      - "search_code"
+
+  filesystem_write_safe:
+    policy: "AUTO"
+    operations:
+      - "write_file"
+      - "edit_file"
+      - "copy_file"
+
+  filesystem_destructive:
+    policy: "ASK"
+    operations:
+      - "delete_file"
+      - "move_file"
+
+  git_read:
+    policy: "AUTO"
+    operations:
+      - "git_status"
+      - "git_diff"
+      - "git_log"
+      - "git_branch"
+
+  git_write:
+    policy: "ASK"
+    operations:
+      - "git_checkout"
+      - "git_commit"
+      - "git_reset"
+      - "git_clean"
+      - "git_push"
+
+  web_read:
+    policy: "AUTO"
+    operations:
+      - "web_search"
+      - "fetch_url_content"
+      - "extract_text"
+      - "browser_open"
+      - "browser_screenshot"
+
+  terminal_execution:
+    policy: "AUTO"
+    operations:
+      - "create_terminal"
+      - "execute_command"
+      - "send_input"
+      - "read_output"
+
+  verification:
+    policy: "AUTO"
+    operations:
+      - "run_tests"
+      - "inspect_project"
+      - "detect_framework"
+      - "environment_info"
+
+  forbidden:
+    policy: "DENY"
+    patterns:
+      - "format "
+      - "rm -rf /"
+      - "rmdir /s /q c:\\"
+      - "drop database"
+      - "mkfs"
+      - "dd if="
+      - "del /f /s /q c:\\windows"
